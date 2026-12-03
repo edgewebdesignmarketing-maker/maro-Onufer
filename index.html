@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inštalácie Medzilaborce | Maroš Onufer</title>
+  <meta name="description" content="Montáž a servis kotlov, klimatizácií a fotovoltiky v Medzilaborciach a okolí. 15 rokov praxe, 5,0 na Google. Zavolajte: 0919 344 852.">
+  <meta name="theme-color" content="#071B36">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+  <link rel="preload" as="image" href="img/solar.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "name": "Maroš Onufer – Inštalácie",
+    "telephone": "+421919344852",
+    "image": "img/solar.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[ULICA A ČÍSLO]",
+      "addressLocality": "Medzilaborce",
+      "postalCode": "068 01",
+      "addressRegion": "Prešovský kraj",
+      "addressCountry": "SK"
+    },
+    "areaServed": { "@type": "City", "name": "Medzilaborce" },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "bestRating": "5",
+      "reviewCount": "4"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero__main">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Maroš Onufer – Inštalácie, úvod">
+        Maroš Onufer<span class="wordmark__dot" aria-hidden="true"></span>
+      </a>
+      <a class="site-header__phone" href="tel:+421919344852">0919 344 852</a>
+    </header>
+
+    <main class="hero__content">
+      <p class="eyebrow">Inštalatér · Medzilaborce<span class="hide-sm">&nbsp;a okolie</span></p>
+
+      <h1 class="h1">
+        <span class="h1__line">Inštalácie</span>
+        <span class="h1__line h1__line--accent">Medzilaborce</span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="lead">
+          Montáž a servis kotlov, klimatizácií a&nbsp;fotovoltiky v&nbsp;Medzilaborciach a&nbsp;okolí.
+          15&nbsp;rokov praxe a&nbsp;5,0&nbsp;hviezdičky na Google – zavolajte a&nbsp;dohodneme obhliadku.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn--primary" href="tel:+421919344852">
+            Zavolať 0919&nbsp;344&nbsp;852
+          </a>
+          <a class="btn btn--secondary" href="#galeria" data-open-gallery>
+            Galéria prác
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Nekonečne sa posúvajúca galéria (desktop: hore, mobil: doľava) -->
+  <aside class="reel" id="galeria" aria-label="Ukážky prác">
+    <div class="reel__track">
+      <ul class="reel__set">
+        <li><img src="img/solar.webp" width="880" height="880" alt="Fotovoltické panely na červenej škridlovej streche rodinného domu" fetchpriority="high"></li>
+        <li><img src="img/klimatizacia.webp" width="735" height="579" alt="Biela nástenná klimatizácia namontovaná pod stropom v obývačke" loading="lazy"></li>
+        <li><img src="img/kotol.webp" width="236" height="175" alt="Plynový kotol zavesený na stene v kuchyni" loading="lazy"></li>
+      </ul>
+      <ul class="reel__set" aria-hidden="true">
+        <li><img src="img/solar.webp" width="880" height="880" alt="" loading="lazy"></li>
+        <li><img src="img/klimatizacia.webp" width="735" height="579" alt="" loading="lazy"></li>
+        <li><img src="img/kotol.webp" width="236" height="175" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+    <button class="reel__toggle" type="button" aria-pressed="false">Zastaviť</button>
+  </aside>
+</div>
+
+<!-- Galéria vo veľkom -->
+<dialog class="lightbox" aria-label="Galéria prác">
+  <div class="lightbox__head">
+    <p class="lightbox__title">Galéria prác</p>
+    <button class="btn btn--ghost" type="button" data-close-gallery>Zavrieť</button>
+  </div>
+  <ul class="lightbox__grid">
+    <li><img src="img/solar.webp" width="880" height="880" alt="Fotovoltické panely na streche rodinného domu" loading="lazy"></li>
+    <li><img src="img/klimatizacia.webp" width="735" height="579" alt="Nástenná klimatizácia v obývačke" loading="lazy"></li>
+    <li><img src="img/kotol.webp" width="236" height="175" alt="Plynový kotol na stene v kuchyni" loading="lazy"></li>
+  </ul>
+</dialog>
+
+<!-- Mobil: lepiaca lišta s hovorom -->
+<div class="callbar">
+  <a class="btn btn--primary btn--block" href="tel:+421919344852">Zavolať 0919&nbsp;344&nbsp;852</a>
+</div>
+
+<script>
+  // Galéria: otvorenie/zatvorenie dialógu
+  const dlg = document.querySelector('.lightbox');
+  document.querySelector('[data-open-gallery]').addEventListener('click', (e) => {
+    if (dlg.showModal) { e.preventDefault(); dlg.showModal(); }
+  });
+  document.querySelector('[data-close-gallery]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  // Zastavenie pohybu galérie (WCAG 2.2.2)
+  const reel = document.querySelector('.reel');
+  const toggle = reel.querySelector('.reel__toggle');
+  toggle.addEventListener('click', () => {
+    const paused = reel.classList.toggle('is-paused');
+    toggle.setAttribute('aria-pressed', paused);
+    toggle.textContent = paused ? 'Spustiť' : 'Zastaviť';
+  });
+</script>
+</body>
+</html>

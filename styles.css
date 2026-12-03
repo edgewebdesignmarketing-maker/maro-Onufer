@@ -1,0 +1,380 @@
+/* =========================================================
+   RE-SKIN: zmeňte tieto riadky pre ďalšieho klienta
+   ========================================================= */
+:root {
+  /* farby */
+  --c-brand:        #071B36;  /* primárna – tmavomodrá */
+  --c-accent:       #BF0405;  /* sekundárna – červená */
+  --c-ink:          #0E1420;  /* takmer čierna na text */
+  --c-paper:        #F3F1EC;  /* teplá lomená biela – pozadie */
+  --c-paper-2:      #E8E5DE;  /* jemne tmavšia plocha */
+  --c-line:         #D3CFC6;  /* linky / okraje */
+  --c-muted:        #474E5C;  /* sekundárny text (7:1 na paper) */
+  --c-on-brand:     #F3F1EC;  /* text na tmavomodrej výplni */
+  --c-on-accent:    #0E1420;  /* text na červenej výplni (18px bold = AA large) */
+
+  /* písmo – jedna rodina, dve šírky */
+  --font:           "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --display-wdth:   62;       /* extra condensed pre H1 */
+  --text-wdth:      100;
+
+  /* tvar */
+  --radius-pill:    999px;    /* všetky ovládacie prvky */
+  --radius-media:   0;        /* fotky – ostré hrany */
+}
+
+/* =========================================================
+   Systémové tokeny (zvyčajne netreba meniť)
+   ========================================================= */
+:root {
+  /* 8pt spacing */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px;
+  --s-5: 32px; --s-6: 48px; --s-7: 64px; --s-8: 96px; --s-9: 128px;
+
+  /* typová škála ~1.25 */
+  --t-xs:   14px;
+  --t-sm:   16px;
+  --t-md:   18px;
+  --t-lg:   22px;
+  --t-h1:   clamp(44px, 17cqi, 184px);
+
+  --gutter: 24px;
+  --margin: 20px;
+  --gallery-w: clamp(320px, 31vw, 520px);
+  --header-h: 64px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --reel-speed: 48s;
+}
+
+@media (min-width: 900px) {
+  :root { --margin: 64px; --header-h: 96px; }
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-variation-settings: "wdth" var(--text-wdth);
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+
+/* ---------- hero layout ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero__main {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--margin);
+}
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) var(--gallery-w);
+    height: 100svh;
+    min-height: 680px;
+  }
+  .hero__main { min-height: 0; }
+}
+
+/* ---------- header ---------- */
+.site-header {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  border-bottom: 2px solid var(--c-ink);
+}
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-1);
+  font-weight: 900;
+  font-variation-settings: "wdth" var(--display-wdth);
+  font-size: var(--t-lg);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-brand);
+}
+.wordmark__dot {
+  width: 8px; height: 8px;
+  background: var(--c-accent);
+  border-radius: var(--radius-pill);
+}
+.site-header__phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: var(--t-sm);
+  letter-spacing: 0.01em;
+  color: var(--c-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--c-accent);
+}
+.site-header__phone:hover { text-decoration-color: var(--c-brand); }
+
+/* ---------- hero content ---------- */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5) 0 var(--s-5);
+  flex: 1;
+  animation: rise .7s var(--ease) both;
+}
+@media (min-width: 900px) {
+  .hero__content { justify-content: center; padding: var(--s-6) 0 var(--s-7); }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-brand);
+}
+@media (max-width: 899px) { .eyebrow { letter-spacing: 0.1em; gap: var(--s-2); } .eyebrow::before { width: var(--s-3); } }
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: var(--s-5);
+  height: 2px;
+  background: var(--c-accent);
+}
+
+.h1 {
+  margin: 0;
+  font-size: var(--t-h1);
+  font-weight: 900;
+  font-variation-settings: "wdth" var(--display-wdth);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--c-brand);
+  padding-top: 0.08em;           /* miesto pre háčik nad Š */
+}
+.h1__line { display: block; }
+.h1__line--accent { color: var(--c-accent); }
+
+.hero__bottom {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+@media (min-width: 900px) {
+  .hero__bottom { gap: var(--s-5); margin-top: var(--s-5); }
+}
+
+.lead {
+  margin: 0;
+  max-width: 34em;              /* ~60–70 znakov */
+  font-size: var(--t-md);
+  line-height: 1.55;
+  color: var(--c-ink);
+}
+@media (max-width: 899px) { .lead { font-size: var(--t-sm); } }
+
+/* ---------- buttons (2 štýly + ghost v dialógu) ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 var(--s-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: var(--t-md);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+/* primárne – hovor: plná modrá → biela s modrým obrysom */
+.btn--primary {
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+  color: var(--c-on-brand);
+}
+.btn--primary:hover {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+/* sekundárne – galéria: červený obrys → plná červená */
+.btn--secondary {
+  background: transparent;
+  border-color: var(--c-accent);
+  color: var(--c-ink);
+}
+.btn--secondary:hover {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.btn--ghost {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  font-size: var(--t-sm);
+  background: transparent;
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+.btn--ghost:hover { background: var(--c-ink); color: var(--c-paper); }
+.btn--block { width: 100%; }
+
+@media (max-width: 899px) {
+  .actions .btn { flex: 1 1 0; padding: 0 var(--s-3); font-size: var(--t-sm); min-height: 52px; }
+  .actions .btn--primary { display: none; } /* hovor rieši lepiaca lišta dole */
+}
+
+/* ---------- reel: nekonečná galéria ---------- */
+.reel {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-brand);
+}
+.reel__track {
+  display: flex;
+  width: max-content;
+  animation: reel-x var(--reel-speed) linear infinite;
+}
+.reel__set {
+  display: flex;
+  gap: var(--s-2);
+  padding-right: var(--s-2);
+}
+.reel__set img {
+  height: 200px;
+  width: auto;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+}
+
+@media (min-width: 900px) {
+  .reel { height: 100svh; min-height: 680px; }
+  .reel__track {
+    flex-direction: column;
+    width: 100%;
+    animation-name: reel-y;
+  }
+  .reel__set {
+    flex-direction: column;
+    padding: 0 0 var(--s-2);
+  }
+  .reel__set img { width: 100%; height: auto; }
+}
+
+.reel:hover .reel__track,
+.reel:focus-within .reel__track,
+.reel.is-paused .reel__track { animation-play-state: paused; }
+
+.reel__toggle {
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: 600 var(--t-xs)/1 var(--font);
+  cursor: pointer;
+}
+.reel__toggle:hover { background: var(--c-paper-2); }
+
+@keyframes reel-y { to { transform: translateY(-50%); } }
+@keyframes reel-x { to { transform: translateX(-50%); } }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--s-3)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  width: min(1200px, calc(100vw - 2 * var(--margin)));
+  max-height: calc(100svh - 2 * var(--s-5));
+  padding: var(--s-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.lightbox::backdrop { background: rgb(7 27 54 / .85); }
+.lightbox__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-4);
+}
+.lightbox__title {
+  margin: 0;
+  font-weight: 900;
+  font-variation-settings: "wdth" var(--display-wdth);
+  font-size: var(--t-lg);
+  text-transform: uppercase;
+  color: var(--c-brand);
+}
+.lightbox__grid {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.lightbox__grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ---------- mobile call bar ---------- */
+.callbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  padding: var(--s-2) var(--margin) calc(var(--s-2) + env(safe-area-inset-bottom));
+  background: var(--c-paper);
+  border-top: 1px solid var(--c-line);
+}
+@media (max-width: 899px) { body { padding-bottom: 80px; } }
+@media (min-width: 900px) { .callbar { display: none; } }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reel__track, .hero__content { animation: none; }
+  .reel__toggle { display: none; }
+  .btn { transition: none; }
+}
+
+/* ---------- utilities / tablet ---------- */
+@media (max-width: 599px) { .hide-sm { display: none; } }
+@media (min-width: 600px) and (max-width: 899px) {
+  .actions .btn { flex: 0 1 auto; padding: 0 var(--s-5); }
+  .reel__set img { height: 280px; }
+}
